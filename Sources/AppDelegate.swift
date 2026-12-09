@@ -27,17 +27,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if let button = item.button {
             button.image = NSImage(
                 systemSymbolName: "clipboard",
-                accessibilityDescription: "拾贴"
+                accessibilityDescription: "fastPaste"
             )
             button.image?.isTemplate = true
-            button.identifier = NSUserInterfaceItemIdentifier("ClipMemoStatus")
-            button.setAccessibilityLabel("拾贴剪贴板历史")
+            button.identifier = NSUserInterfaceItemIdentifier("FastPasteStatus")
+            button.setAccessibilityLabel("fastPaste 剪贴板历史")
             button.target = self
             button.action = #selector(toggleHistory)
             button.sendAction(on: .leftMouseDown)
         }
         shortcutHintObserver = shortcuts.$statusItemHint.sink { [weak button = item.button] hint in
-            button?.toolTip = hint.map { "拾贴 · 剪贴板历史（\($0)）" } ?? "拾贴 · 剪贴板历史"
+            button?.toolTip = hint.map { "fastPaste · 剪贴板历史（\($0)）" } ?? "fastPaste · 剪贴板历史"
         }
         shortcuts.start { [weak self] in self?.toggleHistory() }
 
@@ -204,8 +204,8 @@ private final class HistoryPanel: NSPanel {
             backing: .buffered,
             defer: false
         )
-        title = "拾贴"
-        identifier = NSUserInterfaceItemIdentifier("ClipMemoHistory")
+        title = "fastPaste"
+        identifier = NSUserInterfaceItemIdentifier("FastPasteHistory")
         isOpaque = false
         backgroundColor = .clear
         hasShadow = true

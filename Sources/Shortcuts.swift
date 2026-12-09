@@ -227,7 +227,7 @@ final class ShortcutPreferences: ObservableObject {
 }
 
 private final class CarbonShortcutBinding {
-    static let signature: OSType = 0x434D454D // CMEM
+    static let signature: OSType = 0x46505354 // FPST
     let id: UInt32
     private var registration: EventHotKeyRef?
 

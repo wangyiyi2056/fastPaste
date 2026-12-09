@@ -132,7 +132,7 @@ struct HistoryView: View {
     private var notices: some View {
         VStack(alignment: .leading, spacing: 6) {
             if store.accessDenied {
-                Label("请在「系统设置 → 隐私与安全性 → 从其他 App 粘贴」中允许拾贴访问剪贴板。",
+                Label("请在「系统设置 → 隐私与安全性 → 从其他 App 粘贴」中允许 fastPaste 访问剪贴板。",
                       systemImage: "lock")
             }
             if let storageError = store.storageError {
@@ -157,7 +157,7 @@ struct HistoryView: View {
             Button("启用直接粘贴", action: onOpenSettings)
                 .buttonStyle(.borderless)
                 .foregroundStyle(Color.accentColor)
-                .accessibilityIdentifier("ClipMemoEnableDirectPaste")
+                .accessibilityIdentifier("FastPasteEnableDirectPaste")
         }
         .font(.system(size: 11))
         .padding(.horizontal, 9)
@@ -185,7 +185,7 @@ struct HistoryView: View {
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("拾贴")
+                Text("fastPaste")
                     .font(.system(size: 19, weight: .semibold))
                     .accessibilityAddTraits(.isHeader)
                 Text("剪贴板")
@@ -207,7 +207,7 @@ struct HistoryView: View {
             }
             .buttonStyle(.bordered)
             .help("快捷键与直接粘贴")
-            .accessibilityIdentifier("ClipMemoOpenSettings")
+            .accessibilityIdentifier("FastPasteOpenSettings")
 
             Menu {
                 Button(store.isPaused ? "继续记录" : "暂停记录") {
@@ -216,7 +216,7 @@ struct HistoryView: View {
                 Button("清除未置顶历史…", role: .destructive) { confirmClear = true }
                     .disabled(store.entries.allSatisfy(\.isPinned) && store.storageError == nil)
                 Divider()
-                Button("退出拾贴", action: onQuit)
+                Button("退出 fastPaste", action: onQuit)
             } label: {
                 Image(systemName: "ellipsis.circle")
                     .font(.system(size: 19))

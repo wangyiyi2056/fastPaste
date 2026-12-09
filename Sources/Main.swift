@@ -1,7 +1,7 @@
 import AppKit
 
 @main
-enum CaretCrate {
+enum FastPaste {
     @MainActor
     static func main() {
         let application = NSApplication.shared

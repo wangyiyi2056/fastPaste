@@ -3,10 +3,10 @@ set -euo pipefail
 
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null && pwd)"
 build_dir="$project_dir/build"
-app_name=CaretCrate
+app_name=fastPaste
 mkdir -p "$build_dir"
 
-staging_dir="$(mktemp -d "$build_dir/.caretcrate.XXXXXXXX")"
+staging_dir="$(mktemp -d "$build_dir/.fastpaste.XXXXXXXX")"
 trap 'rm -rf "$staging_dir"' EXIT
 
 app="$staging_dir/$app_name.app"

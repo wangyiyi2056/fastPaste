@@ -51,7 +51,7 @@ struct ShortcutSettingsView: View {
                 .labelsHidden()
                 .toggleStyle(.switch)
                 .controlSize(.small)
-                .accessibilityIdentifier("ClipMemoDirectPasteToggle")
+                .accessibilityIdentifier("FastPasteDirectPasteToggle")
             }
 
             Text(directPaste.isEnabled
@@ -73,7 +73,7 @@ struct ShortcutSettingsView: View {
                         Button("设置辅助功能", action: directPaste.requestPermission)
                             .buttonStyle(.bordered)
                             .controlSize(.small)
-                            .accessibilityIdentifier("ClipMemoRequestPastePermission")
+                            .accessibilityIdentifier("FastPasteRequestPastePermission")
                     }
                 }
             }
@@ -106,11 +106,11 @@ struct ShortcutSettingsView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("ClipMemoRecordShortcut")
+                .accessibilityIdentifier("FastPasteRecordShortcut")
 
                 Button("恢复默认") { preferences.reset() }
                     .buttonStyle(.bordered)
-                    .accessibilityIdentifier("ClipMemoResetShortcut")
+                    .accessibilityIdentifier("FastPasteResetShortcut")
                 Spacer(minLength: 0)
             }
 
@@ -179,7 +179,7 @@ struct ShortcutSettingsView: View {
             Spacer(minLength: 0)
             Button("返回历史") { finish() }
                 .buttonStyle(.bordered)
-                .accessibilityIdentifier("ClipMemoShortcutSettingsBack")
+                .accessibilityIdentifier("FastPasteShortcutSettingsBack")
         }
     }
 

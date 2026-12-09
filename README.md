@@ -1,51 +1,61 @@
-# CaretCrate（拾贴）
+<p align="center">
+  <img src="Resources/Brand.png" width="112" height="112" alt="fastPaste icon">
+</p>
 
-A native macOS clipboard history app that pastes saved clips at your caret.
+<h1 align="center">fastPaste</h1>
 
-拾贴是一个 macOS 菜单栏剪贴板管理器。应用运行时会记录复制的文本和网页链接，最多保留 100 条。重复复制的内容只保留一条。历史、置顶和设置都保存在本机。
+<p align="center">Clipboard history that pastes right where you left your cursor.</p>
 
-## 打开与升级
+<p align="center">
+  <a href="https://github.com/wangyiyi2056/fastPaste/releases/latest"><strong>Download for macOS</strong></a>
+  &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-从源码构建后，打开 `CaretCrate.app`，也可以将它拖到「应用程序」文件夹。若正在使用原来的 `ClipMemo.app`，先退出旧版，新版会继续读取原有历史。若系统重新请求辅助功能授权，可在拾贴设置中开启。
+<p align="center">macOS 13 or later · Apple silicon and Intel · SwiftUI and AppKit</p>
 
-## 粘贴到光标处
+<p align="center">
+  <img src="docs/history.png" width="390" alt="fastPaste history panel showing a pinned clip, a link, and keyboard shortcuts">
+</p>
 
-1. 从拾贴面板打开「设置 → 直接粘贴」，点「设置辅助功能」，并在 macOS「系统设置 → 隐私与安全性 → 辅助功能」中允许拾贴。
-2. 回到目标应用，将光标放在输入框或编辑器内，再用全局快捷键打开拾贴。
-3. 点击记录，或按方向键选择后按 **Return**。拾贴会关闭面板并把内容粘贴到原来的输入位置。
+## Install
 
-如果还没有授权、原来的输入位置已改变，或目标应用没有提供可识别的输入位置，条目会留在剪贴板里，可以手动按 **⌘V**。用 **⌥Return** 或右键「复制到剪贴板」可跳过直接粘贴。直接粘贴也可以在拾贴设置中关闭。
+1. Download the ZIP under **Assets** on the [latest release](https://github.com/wangyiyi2056/fastPaste/releases/latest).
+2. Unzip it, move `fastPaste.app` to **Applications**, and open it. The clipboard icon appears in the menu bar.
+3. Copy some text, then press **⌃⇧⌘V** to open your history. You can change the global shortcut in **Settings (设置)**.
 
-## 快捷键
+If you already run an earlier build, quit it before opening fastPaste. Your history, pins, and shortcut settings carry over. Release builds are ad hoc signed. If macOS blocks the first launch, see [Apple’s instructions for opening an app safely](https://support.apple.com/en-us/102445).
 
-从菜单栏点击剪贴板图标，再点面板右上角的「设置」。点击快捷键区的「录入新快捷键」后按下想使用的组合。修改即时生效，重启后仍会保留。默认是 **⌃⇧⌘V**，可在设置中恢复。若组合无法注册，应用会提示，并保留原来可用的组合。若按下组合没有反应，可试试另一组。
+## Paste at the cursor
 
-| 按键 | 操作 |
+In fastPaste, open **Settings (设置) → Direct Paste (直接粘贴) → Set Up Accessibility (设置辅助功能)** and allow fastPaste under **System Settings → Privacy & Security → Accessibility**. Put the cursor in an editor, open the history, and choose a clip. If the original input cannot be verified or permission is missing, the clip stays on the clipboard for **⌘V**.
+
+| Shortcut | Action |
 | --- | --- |
-| 自定义全局快捷键 | 打开或收起历史面板 |
-| ↑ / ↓ | 在当前列表中选择记录 |
-| Return | 使用选中的记录 |
-| ⌘1 到 ⌘9 | 使用当前列表对应位置的记录 |
-| ⌥Return | 仅复制选中项到系统剪贴板 |
-| ⌘Return | 预览选中记录的完整内容 |
-| Esc | 返回或关闭面板 |
-| ⌘V | 在目标应用粘贴 |
+| `⌃⇧⌘V` | Open or close history (customizable) |
+| `↑` / `↓` | Move through the visible results |
+| `Return` | Use the selected clip |
+| `⌘1`–`⌘9` | Use a clip by its number in the current list |
+| `⌥Return` | Copy without pasting |
+| `⌘Return` | Preview the full clip |
+| `Esc` | Leave the preview or close history |
 
-## 整理历史
+## History and privacy
 
-- 输入关键词可搜索文本和链接，搜索和快捷键都使用当前筛选结果。
-- 右键可预览、置顶或删除单条记录。最多置顶 20 条，置顶内容不会因新记录写入而被淘汰。切换「置顶」可集中查看。
-- 面板右上角的更多菜单可以清除普通历史并保留置顶内容，也可以暂停记录或退出。暂停状态会在重启后保留。
+- Search up to 100 recent text and web link clips. Repeated copies are merged.
+- Pin up to 20 clips. Pins survive routine cleanup, and the **Pinned (置顶)** filter shows them on their own.
+- Pause recording, delete individual clips, or clear unpinned history from the panel.
+- History stays on your Mac in `~/Library/Application Support/ClipMemo/history.json`. Clips marked as sensitive are skipped. You can also pause recording manually before copying sensitive material.
 
-历史以纯文本保存在 `~/Library/Application Support/ClipMemo/history.json`。带敏感标记的内容会自动跳过。复制敏感内容前也可以手动暂停记录。若 macOS 提示剪贴板访问授权，允许后即可记录。对应的系统设置位于「隐私与安全性 → 从其他 App 粘贴」。
+## Build from source
 
-## 从源码构建
+Install Xcode or the Xcode Command Line Tools, then run these commands in the repository.
 
-支持 macOS 13 或更高版本。准备 Xcode 或 Command Line Tools，在源码目录运行：
-
-```bash
+```sh
 bash Scripts/build.sh
-open build/CaretCrate.app
+open build/fastPaste.app
 ```
 
-项目使用 SwiftUI 和 AppKit，应用包包含 Apple 芯片和 Intel 两种架构，没有第三方运行依赖。交付包采用本机临时签名。跨设备正式分发可使用 Apple Developer ID 签名及公证。
+The build script produces a universal `arm64` and `x86_64` application and generates the bundled icon from `Scripts/DrawIcon.swift`. There are no third-party runtime dependencies.
+
+[Release history](https://github.com/wangyiyi2056/fastPaste/releases) · [Report an issue](https://github.com/wangyiyi2056/fastPaste/issues)
