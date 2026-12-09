@@ -20,7 +20,7 @@
 
 ## Install
 
-1. Download the ZIP under **Assets** on the [latest release](https://github.com/wangyiyi2056/fastPaste/releases/latest).
+1. [Download the v0.3.1 universal ZIP](https://github.com/wangyiyi2056/fastPaste/releases/download/v0.3.1/fastPaste-0.3.1-macOS-universal.zip). See [all releases](https://github.com/wangyiyi2056/fastPaste/releases) for other versions and checksums.
 2. Unzip it, move `fastPaste.app` to **Applications**, and open it. The clipboard icon appears in the menu bar.
 3. Copy some text, then press **⌃⇧⌘V** to open your history. You can change the global shortcut in **Settings (设置)**.
 
@@ -57,5 +57,9 @@ open build/fastPaste.app
 ```
 
 The build script produces a universal `arm64` and `x86_64` application and generates the bundled icon from `Scripts/DrawIcon.swift`. There are no third-party runtime dependencies.
+
+## License
+
+fastPaste is distributed under the [MIT License](LICENSE).
 
 [Release history](https://github.com/wangyiyi2056/fastPaste/releases) · [Report an issue](https://github.com/wangyiyi2056/fastPaste/issues)

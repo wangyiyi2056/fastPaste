@@ -12,6 +12,7 @@ trap 'rm -rf "$staging_dir"' EXIT
 app="$staging_dir/$app_name.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$project_dir/Resources/Info.plist" "$app/Contents/Info.plist"
+cp "$project_dir/LICENSE" "$app/Contents/Resources/LICENSE.txt"
 /usr/bin/plutil -lint "$app/Contents/Info.plist"
 
 sdk="$(xcrun --sdk macosx --show-sdk-path)"

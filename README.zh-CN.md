@@ -20,7 +20,7 @@
 
 ## 安装
 
-1. 在[最新发布页](https://github.com/wangyiyi2056/fastPaste/releases/latest)的 **Assets** 区域下载 ZIP。
+1. [直接下载 v0.3.1 通用版 ZIP](https://github.com/wangyiyi2056/fastPaste/releases/download/v0.3.1/fastPaste-0.3.1-macOS-universal.zip)。其他版本和校验文件可在[发布页](https://github.com/wangyiyi2056/fastPaste/releases)查看。
 2. 解压后将 `fastPaste.app` 拖到「应用程序」并打开。菜单栏会出现剪贴板图标。
 3. 复制一段文字，再按 **⌃⇧⌘V** 打开历史。全局快捷键可以在「设置」里更改。
 
@@ -57,5 +57,9 @@ open build/fastPaste.app
 ```
 
 构建脚本生成同时包含 `arm64` 和 `x86_64` 的通用应用，并通过 `Scripts/DrawIcon.swift` 生成内置图标。应用没有第三方运行时依赖。
+
+## 开源协议
+
+fastPaste 按 [MIT 协议](LICENSE)发布。
 
 [版本历史](https://github.com/wangyiyi2056/fastPaste/releases) · [反馈问题](https://github.com/wangyiyi2056/fastPaste/issues)
